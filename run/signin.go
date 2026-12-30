@@ -27,13 +27,15 @@ func NotSignedInHome(info harness.Info, machine, line string) string {
 }
 
 // SignInHow says how to sign an agent's home in on machine: the line, when
-// the machine reported one, last. First, for a person who has just run it:
+// the machine reported one, last. With no line it points to the agent's page
+// in the cockpit, never to an API address: a person reads this sentence, and
+// API callers find the line in GET /api/v0/runners' description (#935). First, for a person who has just run it:
 // control reads the login from the machine's next probe of its homes, which
 // the refused turn itself asks for (runner's probeNow).
 func SignInHow(machine, line string) string {
 	const again = "If you have just signed it in, send again in a minute. "
 	if line == "" {
-		return again + "To sign it in, run on " + machine + " the line GET /api/v0/runners shows for its home."
+		return again + "To sign it in, copy the sign-in line from this agent's page in the cockpit and run it on " + machine + " as you."
 	}
 	return again + "To sign it in, run this on " + machine + " as you: " + line
 }
